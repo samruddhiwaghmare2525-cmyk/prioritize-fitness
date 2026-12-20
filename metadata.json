@@ -1,0 +1,6 @@
+{
+  "name": "prioritize — Apparel & Featured Drops",
+  "description": "Sculpting compression tops, heavyweight sleeveless pump tees, and track-ready essentials built for what your movement needs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

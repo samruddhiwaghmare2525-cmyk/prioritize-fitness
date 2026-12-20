@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-amber-drop: #E7BF9F;
+  --color-forest-track: #5A341A;
+  --color-lime-track: #F4DFCC;
+  --color-blush-movement: #FFDAD5;
+  --color-success: #1E6F3D;
+  --color-on-success: #FFFFFF;
+
+  --color-light-primary: #401F07;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #5A341A;
+  --color-light-on-primary-container: #D39D7B;
+  --color-light-secondary: #8F4E00;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FEA85A;
+  --color-light-on-secondary-container: #733D00;
+  --color-light-tertiary: #39230D;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #523821;
+  --color-light-on-tertiary-container: #C7A183;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD5;
+  --color-light-on-error-container: #930009;
+  --color-light-background: #FFF8F4;
+  --color-light-on-background: #24190E;
+  --color-light-surface: #FFF8F4;
+  --color-light-surface-dim: #EBD6C4;
+  --color-light-surface-bright: #FFF8F4;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FFF1E6;
+  --color-light-surface-container: #FFEAD8;
+  --color-light-surface-container-high: #FAE4D1;
+  --color-light-surface-container-highest: #F4DFCC;
+  --color-light-on-surface: #24190E;
+  --color-light-surface-variant: #F2DFD5;
+  --color-light-on-surface-variant: #51443D;
+  --color-light-outline: #83746C;
+  --color-light-outline-variant: #D5C3B9;
+  --color-light-inverse-surface: #3B2E21;
+  --color-light-inverse-on-surface: #FFEEDF;
+  --color-light-inverse-primary: #F4BA97;
+
+  --font-display: "Playfair", Georgia, serif;
+  --font-headline: "Playfair", Georgia, serif;
+  --font-title: "Afacad Flux", system-ui, sans-serif;
+  --font-body: "Afacad Flux", system-ui, sans-serif;
+  --font-label: "Afacad Flux", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 32px;
+
+  --radius-sm: 4px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFF8F4;
+    color: #24190E;
+    font-family: "Afacad Flux", system-ui, sans-serif;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8F4E00;
+    outline-offset: 2px;
+  }
+}
+
+.macron-i {
+  position: relative;
+  display: inline-block;
+}
+
+.macron-i::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 0.14em;
+  height: 0.07em;
+  background-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

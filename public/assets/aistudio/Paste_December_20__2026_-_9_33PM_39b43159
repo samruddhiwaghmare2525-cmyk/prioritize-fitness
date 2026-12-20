@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>prioritize — Landing Page</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber-drop': '#E7BF9F',
+        'forest-track': '#5A341A',
+        'lime-track': '#F4DFCC',
+        'blush-movement': '#FFDAD5',
+        'success': '#1E6F3D',
+        'on-success': '#FFFFFF',
+        'light-primary': '#401F07',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#5A341A',
+        'light-on-primary-container': '#D39D7B',
+        'light-secondary': '#8F4E00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA85A',
+        'light-on-secondary-container': '#733D00',
+        'light-tertiary': '#39230D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#523821',
+        'light-on-tertiary-container': '#C7A183',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#FFF8F4',
+        'light-on-background': '#24190E',
+        'light-surface': '#FFF8F4',
+        'light-surface-dim': '#EBD6C4',
+        'light-surface-bright': '#FFF8F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1E6',
+        'light-surface-container': '#FFEAD8',
+        'light-surface-container-high': '#FAE4D1',
+        'light-surface-container-highest': '#F4DFCC',
+        'light-on-surface': '#24190E',
+        'light-surface-variant': '#F2DFD5',
+        'light-on-surface-variant': '#51443D',
+        'light-outline': '#83746C',
+        'light-outline-variant': '#D5C3B9',
+        'light-inverse-surface': '#3B2E21',
+        'light-inverse-on-surface': '#FFEEDF',
+        'light-inverse-primary': '#F4BA97',
+        'dark-primary': '#F4BA97',
+        'dark-on-primary': '#4B270E',
+        'dark-primary-container': '#5A341A',
+        'dark-on-primary-container': '#D39D7B',
+        'dark-secondary': '#FFB77A',
+        'dark-on-secondary': '#4C2700',
+        'dark-secondary-container': '#8F4E00',
+        'dark-on-secondary-container': '#FFCFAA',
+        'dark-tertiary': '#E7BF9F',
+        'dark-on-tertiary': '#432B15',
+        'dark-tertiary-container': '#523821',
+        'dark-on-tertiary-container': '#C7A183',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#1B1107',
+        'dark-on-background': '#F4DFCC',
+        'dark-surface': '#1B1107',
+        'dark-surface-dim': '#1B1107',
+        'dark-surface-bright': '#44372A',
+        'dark-surface-container-lowest': '#160C04',
+        'dark-surface-container-low': '#24190E',
+        'dark-surface-container': '#291D12',
+        'dark-surface-container-high': '#34281B',
+        'dark-surface-container-highest': '#3F3225',
+        'dark-on-surface': '#F4DFCC',
+        'dark-surface-variant': '#51443D',
+        'dark-on-surface-variant': '#D5C3B9',
+        'dark-outline': '#9E8D85',
+        'dark-outline-variant': '#51443D',
+        'dark-inverse-surface': '#F4DFCC',
+        'dark-inverse-on-surface': '#3B2E21',
+        'dark-inverse-primary': '#805438',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Afacad Flux"', 'sans-serif'],
+        'label': ['"Afacad Flux"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-md': ['44px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,700;0,800;1,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .macron-i { position: relative; display: inline-block; }
+    .macron-i::before { content: ""; position: absolute; left: 10%; right: 10%; top: 0.14em; height: 0.07em; background-color: currentColor; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm text-center">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest">
+        Drop 01 Live — Free Shipping Over $75 · Order Online or via WhatsApp
+      </p>
+    </div>
+
+    <!-- Sticky Header & Primary Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="../brand-homepage/BrandHomepage.html" class="flex items-center gap-gutter-sm shrink-0" aria-label="Prioritize home">
+          <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex flex-col items-center justify-center leading-none select-none shrink-0">
+            <span class="font-display font-extrabold text-label-sm tracking-tight leading-none">prior</span>
+            <span class="font-display font-extrabold text-label-sm tracking-tight leading-none">itize</span>
+          </span>
+          <span class="font-display text-headline-md text-light-on-surface tracking-tight">
+            pr<span class="macron-i">i</span>or<span class="macron-i">i</span>t<span class="macron-i">i</span>ze
+          </span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../brand-homepage/BrandHomepage.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">Home</a>
+          <a href="../category-catalogue/CategoryPage.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">Shop All</a>
+          <a href="../category-catalogue/CategoryPage.html#compression" data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">Compression</a>
+          <a href="../size-fit-guide/SizeFitGuide.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">Size Guide</a>
+          <a href="../about-story/AboutStory.html" data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">Our Story</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../contact-support/ContactSupport.html" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md uppercase tracking-wider hover:border-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-md">Order via DM</span>
+          </a>
+          <a href="../cart-checkout/CartCheckout.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md uppercase tracking-wider hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-md">Bag (2)</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Full-Bleed Campaign Gateway -->
+      <section class="bg-light-primary-container text-light-on-primary">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-amber-drop text-light-on-surface font-label text-label-sm uppercase tracking-widest">ESTD 2026</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-amber-drop">@prioritize_fitness</span>
+            </div>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">
+              Prioritize Your Movement.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty">
+              Performance gym apparel engineered for heavy compound lifts, track intervals, and everyday discipline. Enter the storefront or jump straight to your fit.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="../brand-homepage/BrandHomepage.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-amber-drop text-light-on-surface font-label text-label-lg uppercase tracking-wider hover:opacity-90 transition-opacity">
+                <span data-design-text-token="label-lg">Enter Homepage</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="../category-catalogue/CategoryPage.html" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded-full border border-light-on-primary text-light-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-light-on-primary hover:text-light-primary transition-colors">
+                <span data-design-text-token="label-lg">Browse Catalogue</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 rounded-lg overflow-hidden border border-light-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1FcqjBkYmkoN1v3obfkE4Zj7a6no32uHo3HoS8g1MmFjIlFNOav20qjb0K0FlI7EQD7Cj5Fpi1znPFteGARpEKWn1VCeadkiLf0MdzgBh_KrEb5p3PyYG1MP1p__PYNz8R5IIoblUmoK2yeNWaIZxpTiqdqUGnfG70zgrUzB3TzGIAf8CXOzKCWyONTuybBLU0LLgh9MmdiCiTSm2pcs2erhK1Y6MB-f_uyjzMovngEeXghxxIA_0bbZSbRJv" alt="Prioritize Drop 01 athletes" class="w-full aspect-[4/3] object-cover">
+          </div>
+        </div>
+      </section>
+
+      <!-- Shop By Category Gateway (Fuaark-style Entry Grid) -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
+        <div class="flex items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-widest text-light-secondary">Shop By Category</span>
+            <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface">Choose Your Fit</h2>
+          </div>
+          <a href="../category-catalogue/CategoryPage.html" class="font-label text-label-lg uppercase tracking-wider text-light-on-surface underline">View All</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <a href="../category-catalogue/CategoryPage.html" class="group flex flex-col gap-gutter-md p-gutter-md rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors">
+            <div class="aspect-[3/4] rounded-sm overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDteBaKdL7L0CgsOFR3TLSGqV66QbhJhPBDiHxECDO-EuKMaXe8KuYcB1h3n3-iEA05YsKmJlzf-6_-5H8WxGNin05AVCWqkL41ODBMun5fYZ0App3mwT-7cEZU1kj8-yDRy-Fq49n95bbvi4GBxqV327rFTEadZe7kP1TklaBLwRF0XzPYq_QmYwZXvmAQUzt5qHatr4S5YEEzqArlcwU_G4yOvozqW3_d7G76kZummpghSKD5fsrHuUcpIxLn4YColHY" alt="Compression Fit" class="w-full h-full object-cover">
+            </div>
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Compression</h3>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <a href="../category-catalogue/CategoryPage.html" class="group flex flex-col gap-gutter-md p-gutter-md rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors">
+            <div class="aspect-[3/4] rounded-sm overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBT1Qv1278gKF8doxwCoxTe-OAie9ejqZ1Hc5vw6F0WQHDCSPZ_rOGaiIMLe9bsOfqbtpm5QHa1YTzub9ni9b3RbjS5c56MstN4tdpuqISan7qHzzohqr2_cGxtlVva8tlng9BXOGTgg_AkP0qGNlPoLwcOtFSFue4fqi-kQQykxYhsnQQCI_YW99d-MJ6M2lfXLRgpKBLRjfhXZw7cFlytDQ2f9eaK7K47WsOr7oP3X8M4NiuMTUxB0tBh3-4" alt="Women&#39;s Sculpt Sets" class="w-full h-full object-cover">
+            </div>
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Women&#39;s Sets</h3>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <a href="../category-catalogue/CategoryPage.html" class="group flex flex-col gap-gutter-md p-gutter-md rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors">
+            <div class="aspect-[3/4] rounded-sm overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOwkWho4ENykc4T2FRxAHkcbnOawr6iyunbU2Iq9Jy1oCBqU1cHw4hCzamrjgy4UJ0GRtGl7d4ePwPC1DDL3h4a6jHlZ1TZ7x0dk4gyvR6eBBY7VAiRMVGZtAl98damLQ8eFiEOhHvEsKniAGZo9kBpHfHcBfLSVWITsuBE9KPqiCgkOmV8GVslOhuZLSXjAJlIIeoUBzJ_Ed7axRR2hRN5eKN1e8qYRhsFIbIdn0ygowAOzDZXcUk81H-cpyuved3tQ" alt="Oversized &amp; Sleeveless" class="w-full h-full object-cover">
+            </div>
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Sleeveless &amp; Tees</h3>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+
+          <a href="../category-catalogue/CategoryPage.html" class="group flex flex-col gap-gutter-md p-gutter-md rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-colors">
+            <div class="aspect-[3/4] rounded-sm overflow-hidden bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGDL66y7P9fxMQWGwna632kd2I_SMOnX56HYcfD14xLV-lGcUOQSEe-5vWA2T5GqE6iJsPaIpSLxAclcfTRqvqaa5aPcfmJCugsInBXmGCTafj7mv88aAcwyLyEcAxJHA2LWgwloYy7F5lknNLdYyO2RFpIYWued3rbCPCsBOApR_-uNYWjkwKwKL8q9P71AzeF3ogYe0a0V3xAT3-Z5sLlIEtmfWv4izE9eHOyvfzaCetDUIveAseSrlL3g" alt="Shorts &amp; Gear" class="w-full h-full object-cover">
+            </div>
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Shorts &amp; Gear</h3>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">arrow_forward</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Three Campaign Pillars -->
+      <section class="bg-forest-track text-light-on-tertiary py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+          <div class="p-gutter-lg rounded-DEFAULT border border-lime-track/40 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-lime-track">01 / Mindset</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-tertiary">Feeling Strong.</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-tertiary/85">Four-way stretch fabrics that move with every rep without losing shape.</p>
+          </div>
+          <div class="p-gutter-lg rounded-DEFAULT border border-lime-track/40 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-lime-track">02 / Function</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-tertiary">What Your Movement Needs.</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-tertiary/85">Breathable, sweat-wicking knits tested across strength and track sessions.</p>
+          </div>
+          <div class="p-gutter-lg rounded-DEFAULT border border-lime-track/40 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-lime-track">03 / Grit</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-tertiary">Don&#39;t Give Up.</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-tertiary/85">Direct WhatsApp sizing support and 14-day hassle-free exchanges.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Consistent 4-Column Site Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex flex-col items-center justify-center leading-none select-none">
+                <span class="font-display font-extrabold text-label-sm tracking-tight leading-none">pr</span>
+              </span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">prioritize apparel</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              ESTD 2026 · @prioritize_fitness. Feeling strong. Built for what your movement needs.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface mb-gutter-xs">Shop</h3>
+            <a href="../landing-page/LandingPage.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Landing Page</a>
+            <a href="../brand-homepage/BrandHomepage.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Homepage</a>
+            <a href="../category-catalogue/CategoryPage.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">All Categories</a>
+            <a href="../product-detail/ProductDetail.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Product Detail</a>
+            <a href="../cart-checkout/CartCheckout.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Cart &amp; Checkout</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface mb-gutter-xs">Support &amp; Orders</h3>
+            <a href="../size-fit-guide/SizeFitGuide.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Size &amp; Fit Guide</a>
+            <a href="../shipping-tracking/ShippingTracking.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Shipping &amp; Order Tracking</a>
+            <a href="../delivery-charges/DeliveryCharges.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Delivery Charges</a>
+            <a href="../returns-exchange/ReturnsExchange.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Returns &amp; Exchange Policy</a>
+            <a href="../faq/FaqPage.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">FAQ</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-on-surface mb-gutter-xs">Brand &amp; Legal</h3>
+            <a href="../about-story/AboutStory.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">About &amp; Brand Story</a>
+            <a href="../contact-support/ContactSupport.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Contact &amp; Support</a>
+            <a href="../legal-privacy/PrivacyPolicy.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Privacy Policy</a>
+            <a href="../legal-terms/TermsConditions.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Terms &amp; Conditions</a>
+          </div>
+        </div>
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">© 2026 Prioritize Apparel. All rights reserved.</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Don&#39;t Give Up.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
