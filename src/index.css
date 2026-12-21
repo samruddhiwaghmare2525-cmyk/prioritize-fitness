@@ -1,53 +1,66 @@
 @import "tailwindcss";
 
 @theme {
-  --color-amber-drop: #E7BF9F;
-  --color-forest-track: #5A341A;
-  --color-lime-track: #F4DFCC;
-  --color-blush-movement: #FFDAD5;
-  --color-success: #1E6F3D;
+  /* Vibrant hazy campaign palette inspired by COREPLUS moodboard */
+  --color-blaze-orange: #FF5514;
+  --color-molten-amber: #FF9A1F;
+  --color-sunset-coral: #FF4F5E;
+  --color-crimson-glow: #C4253B;
+  --color-wine-core: #26070D;
+  --color-espresso-ink: #1D0908;
+  --color-sun-pop: #FFE14D;
+  --color-track-cobalt: #1857E0;
+  --color-sage-pop: #B8CEB1;
+
+  /* Mapped legacy tokens so all secondary pages harmonize effortlessly */
+  --color-amber-drop: #FF9A1F;
+  --color-forest-track: #26070D;
+  --color-lime-track: #FFE14D;
+  --color-blush-movement: #FFD7CE;
+  --color-success: #167A43;
   --color-on-success: #FFFFFF;
 
-  --color-light-primary: #401F07;
-  --color-light-on-primary: #FFFFFF;
-  --color-light-primary-container: #5A341A;
-  --color-light-on-primary-container: #D39D7B;
-  --color-light-secondary: #8F4E00;
+  --color-light-primary: #26070D;
+  --color-light-on-primary: #FFF7EE;
+  --color-light-primary-container: #C4253B;
+  --color-light-on-primary-container: #FFE8D6;
+  --color-light-secondary: #D94111;
   --color-light-on-secondary: #FFFFFF;
-  --color-light-secondary-container: #FEA85A;
-  --color-light-on-secondary-container: #733D00;
-  --color-light-tertiary: #39230D;
+  --color-light-secondary-container: #FF9A1F;
+  --color-light-on-secondary-container: #26070D;
+  --color-light-tertiary: #1857E0;
   --color-light-on-tertiary: #FFFFFF;
-  --color-light-tertiary-container: #523821;
-  --color-light-on-tertiary-container: #C7A183;
+  --color-light-tertiary-container: #40101A;
+  --color-light-on-tertiary-container: #FFD2B8;
   --color-light-error: #BA1A1A;
   --color-light-on-error: #FFFFFF;
   --color-light-error-container: #FFDAD5;
   --color-light-on-error-container: #930009;
-  --color-light-background: #FFF8F4;
-  --color-light-on-background: #24190E;
-  --color-light-surface: #FFF8F4;
-  --color-light-surface-dim: #EBD6C4;
-  --color-light-surface-bright: #FFF8F4;
+  --color-light-background: #FFF6EC;
+  --color-light-on-background: #1D0908;
+  --color-light-surface: #FFF6EC;
+  --color-light-surface-dim: #F7DEC9;
+  --color-light-surface-bright: #FFFBF6;
   --color-light-surface-container-lowest: #FFFFFF;
-  --color-light-surface-container-low: #FFF1E6;
-  --color-light-surface-container: #FFEAD8;
-  --color-light-surface-container-high: #FAE4D1;
-  --color-light-surface-container-highest: #F4DFCC;
-  --color-light-on-surface: #24190E;
-  --color-light-surface-variant: #F2DFD5;
-  --color-light-on-surface-variant: #51443D;
-  --color-light-outline: #83746C;
-  --color-light-outline-variant: #D5C3B9;
-  --color-light-inverse-surface: #3B2E21;
-  --color-light-inverse-on-surface: #FFEEDF;
-  --color-light-inverse-primary: #F4BA97;
+  --color-light-surface-container-low: #FFF0E0;
+  --color-light-surface-container: #FFE6CC;
+  --color-light-surface-container-high: #FFD9B8;
+  --color-light-surface-container-highest: #FFCC9F;
+  --color-light-on-surface: #1D0908;
+  --color-light-surface-variant: #FCE7D6;
+  --color-light-on-surface-variant: #5B342D;
+  --color-light-outline: #8F6156;
+  --color-light-outline-variant: #E8C7B2;
+  --color-light-inverse-surface: #26070D;
+  --color-light-inverse-on-surface: #FFF4E6;
+  --color-light-inverse-primary: #FF9A1F;
 
-  --font-display: "Playfair", Georgia, serif;
-  --font-headline: "Playfair", Georgia, serif;
-  --font-title: "Afacad Flux", system-ui, sans-serif;
-  --font-body: "Afacad Flux", system-ui, sans-serif;
-  --font-label: "Afacad Flux", system-ui, sans-serif;
+  /* Expressive funky display serif + bold chunky geometric sans */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-headline: "Fraunces", Georgia, serif;
+  --font-title: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-label: "Bricolage Grotesque", system-ui, sans-serif;
   --font-mono: "Source Code Pro", ui-monospace, monospace;
 
   --spacing-gutter-xs: 4px;
@@ -58,19 +71,19 @@
   --spacing-section: 64px;
   --spacing-page-margin: 32px;
 
-  --radius-sm: 4px;
-  --radius-default: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-sm: 6px;
+  --radius-default: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FFF8F4;
-    color: #24190E;
-    font-family: "Afacad Flux", system-ui, sans-serif;
+    background-color: #FFF6EC;
+    color: #1D0908;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
   }
 
   button,
@@ -79,9 +92,15 @@
   }
 
   :focus-visible {
-    outline: 2px solid #8F4E00;
+    outline: 2px solid #FF5514;
     outline-offset: 2px;
   }
+}
+
+/* Funky variable Fraunces styling matching Kilo Type boldness */
+.font-funky {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 95, "WONK" 1;
 }
 
 .macron-i {
@@ -92,11 +111,123 @@
 .macron-i::before {
   content: "";
   position: absolute;
-  left: 10%;
-  right: 10%;
+  left: 12%;
+  right: 12%;
   top: 0.14em;
-  height: 0.07em;
+  height: 0.08em;
   background-color: currentColor;
+  border-radius: 9999px;
+}
+
+/* Rich hazy sunset gradient backdrop */
+.hazy-hero-bg {
+  background:
+    radial-gradient(62% 72% at 18% 22%, #FF9A1F 0%, rgba(255, 154, 31, 0) 64%),
+    radial-gradient(58% 68% at 84% 18%, #FF4F5E 0%, rgba(255, 79, 94, 0) 62%),
+    radial-gradient(70% 80% at 52% 96%, #FF5514 0%, rgba(196, 37, 59, 0.72) 52%, rgba(38, 7, 13, 0.96) 100%),
+    linear-gradient(135deg, #26070D 0%, #8C1B2A 40%, #FF5514 85%, #FF9A1F 100%);
+}
+
+.hazy-sunset-band {
+  background:
+    radial-gradient(55% 85% at 12% 30%, rgba(255, 225, 77, 0.55) 0%, rgba(255, 225, 77, 0) 60%),
+    radial-gradient(55% 85% at 88% 72%, rgba(24, 87, 224, 0.35) 0%, rgba(24, 87, 224, 0) 60%),
+    linear-gradient(120deg, #FF5514 0%, #FF8A2B 52%, #E52E4D 100%);
+}
+
+.hazy-dark-band {
+  background:
+    radial-gradient(55% 75% at 15% 15%, rgba(255, 85, 20, 0.52) 0%, rgba(255, 85, 20, 0) 60%),
+    radial-gradient(50% 70% at 88% 85%, rgba(229, 46, 77, 0.48) 0%, rgba(229, 46, 77, 0) 60%),
+    #21060B;
+}
+
+.hazy-soft-wash {
+  background:
+    radial-gradient(45% 55% at 8% 12%, rgba(255, 154, 31, 0.24) 0%, rgba(255, 154, 31, 0) 70%),
+    radial-gradient(45% 55% at 92% 85%, rgba(255, 79, 94, 0.22) 0%, rgba(255, 79, 94, 0) 70%),
+    #FFF6EC;
+}
+
+/* Soft film-grain hazy overlay using inline SVG turbulence */
+.hazy-grain {
+  background-image: radial-gradient(rgba(255, 245, 230, 0.14) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Compositor-only smooth drift animation for ambient glow orbs */
+@keyframes orbDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(28px, -20px, 0) scale(1.08); }
+}
+
+@keyframes orbDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-24px, 18px, 0) scale(1.12); }
+}
+
+.orb-drift-a {
+  animation: orbDriftA 11s ease-in-out infinite;
+}
+
+.orb-drift-b {
+  animation: orbDriftB 13s ease-in-out infinite;
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+.float-slow {
+  animation: floatGentle 6.5s ease-in-out infinite;
+}
+
+.float-delayed {
+  animation: floatGentle 7.5s ease-in-out 1.4s infinite;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes popModalIn {
+  0% { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.95); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.pop-modal {
+  animation: popModalIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hotspotPulse {
+  0% { transform: scale(1); opacity: 0.75; }
+  70% { transform: scale(1.85); opacity: 0; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+.hotspot-ring {
+  animation: hotspotPulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.backdrop-fade {
+  animation: backdropFade 180ms ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

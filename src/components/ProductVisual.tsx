@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
 import type { Product } from '../types/store';
 
 interface ProductVisualProps {
@@ -6,6 +6,8 @@ interface ProductVisualProps {
   alt: string;
   fallbackType?: Product['fallbackType'];
   className?: string;
+  style?: CSSProperties;
+  loading?: 'lazy' | 'eager';
 }
 
 export function ProductVisual({
@@ -13,6 +15,8 @@ export function ProductVisual({
   alt,
   fallbackType = 'apparel',
   className = 'w-full h-full object-cover',
+  style,
+  loading = 'lazy',
 }: ProductVisualProps) {
   const [failed, setFailed] = useState(false);
 
@@ -22,7 +26,8 @@ export function ProductVisual({
         src={src}
         alt={alt}
         referrerPolicy="no-referrer"
-        loading="lazy"
+        loading={loading}
+        style={style}
         onError={() => setFailed(true)}
         className={className}
       />

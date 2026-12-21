@@ -1,6 +1,13 @@
 export type CategoryId = 'all' | 'compression' | 'tops' | 'shorts' | 'socks';
 
-export type CatalogueFilter = 'all' | 'men' | 'women' | 'compression' | 'accessories';
+export type CatalogueFilter =
+  | 'all'
+  | 'women'
+  | 'men'
+  | 'compression'
+  | 'track'
+  | 'studio'
+  | 'accessories';
 
 export type PageRoute =
   | 'landing'
@@ -8,7 +15,7 @@ export type PageRoute =
   | 'shop'
   | 'compression'
   | 'product'
-  | 'checkout'
+  | 'inquiry'
   | 'lookbook'
   | 'size-guide'
   | 'story'
@@ -24,6 +31,64 @@ export interface ColorwayOption {
   id: string;
   name: string;
   hex: string;
+}
+
+export interface OutfitHotspot {
+  x: number; // percentage from left (0-100)
+  y: number; // percentage from top (0-100)
+  label: string;
+  objectPosition: string; // CSS object-position to focus this person in pop-up
+}
+
+export interface OutfitLook {
+  id: string;
+  code: string;
+  name: string;
+  tagline: string;
+  category: 'Women' | 'Men' | 'Compression' | 'Track' | 'Studio';
+  collections: Exclude<CatalogueFilter, 'all'>[];
+  image: string;
+  imageAlt: string;
+  objectPosition?: string;
+  hotspot?: OutfitHotspot;
+  sourceGroup: 'featured' | 'collage';
+  colorLabel: string;
+  colorways: ColorwayOption[];
+  sizes: string[];
+  fitNote: string;
+  fabricType: string;
+  fabricWeight: string;
+  features: string[];
+  accentBg: string; // tailwind bg or gradient class for playful pop
+  accentText: string;
+  heroSlot?: boolean;
+}
+
+export interface InquiryItem {
+  key: string;
+  outfitId: string;
+  name: string;
+  tagline: string;
+  image: string;
+  objectPosition?: string;
+  selectedColor: string;
+  selectedColorHex: string;
+  selectedSize: string;
+  availableSizes: string[];
+  fabricType: string;
+}
+
+export interface InquiryRecord {
+  id: string;
+  createdAt: string;
+  status: 'Received' | 'Reviewing' | 'Replied';
+  customerName: string;
+  contactInfo: string;
+  phone: string;
+  city: string;
+  inquiryType: string;
+  notes: string;
+  items: InquiryItem[];
 }
 
 export interface Product {
@@ -56,33 +121,29 @@ export interface Product {
   inStock: boolean;
 }
 
-export interface CartItem {
-  key: string;
-  productId: string;
-  name: string;
-  subtitle: string;
-  price: number;
-  image: string;
-  fallbackType: Product['fallbackType'];
-  size: string;
-  colorway: string;
-  quantity: number;
-}
-
-export type PaymentMethod = 'card' | 'cod' | 'whatsapp';
-
 export interface OrderRecord {
   id: string;
   createdAt: string;
   status: 'Confirmed' | 'Preparing Shipment' | 'In Transit' | 'Delivered';
-  paymentMethod: PaymentMethod;
+  paymentMethod: 'whatsapp' | 'inquiry';
   customerName: string;
   phone: string;
   email: string;
   address: string;
   city: string;
   postalCode: string;
-  items: CartItem[];
+  items: {
+    key: string;
+    productId: string;
+    name: string;
+    subtitle: string;
+    price: number;
+    image: string;
+    fallbackType: Product['fallbackType'];
+    size: string;
+    colorway: string;
+    quantity: number;
+  }[];
   subtotal: number;
   discount: number;
   shipping: number;

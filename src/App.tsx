@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
-import { CheckoutView } from './components/CheckoutView';
 import { CatalogueView } from './components/CatalogueView';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -14,24 +13,51 @@ import {
   ShippingTrackingView,
   StoryView,
 } from './components/InfoViews';
-import { LookbookView } from './components/LookbookView';
+import { InquiryView } from './components/InquiryView';
 import { LandingView } from './components/LandingView';
+import { LookbookView } from './components/LookbookView';
+import { OutfitModal } from './components/OutfitModal';
 import { ProductDetailView } from './components/ProductDetailView';
 import { SizeGuideView } from './components/SizeGuideView';
-import { INITIAL_CART_ITEMS, PRODUCTS, SAMPLE_ORDERS } from './data/catalog';
-import type { CatalogueFilter, CartItem, OrderRecord, PageRoute, Product } from './types/store';
+import {
+  INITIAL_INQUIRY_ITEMS,
+  OUTFIT_LOOKS,
+  PRODUCTS,
+  SAMPLE_ORDERS,
+} from './data/catalog';
+import type {
+  CatalogueFilter,
+  InquiryItem,
+  InquiryRecord,
+  OrderRecord,
+  OutfitLook,
+  PageRoute,
+  Product,
+} from './types/store';
 
-const CART_STORAGE_KEY = 'prioritize_cart_v2';
+const INQUIRY_ITEMS_STORAGE_KEY = 'prioritize_inquiry_items_v1';
+const INQUIRIES_STORAGE_KEY = 'prioritize_inquiries_v1';
 const ORDERS_STORAGE_KEY = 'prioritize_orders_v2';
 
-function loadStoredCart(): CartItem[] {
+function loadStoredInquiryItems(): InquiryItem[] {
   try {
-    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
-    if (!raw) return INITIAL_CART_ITEMS;
+    const raw = window.localStorage.getItem(INQUIRY_ITEMS_STORAGE_KEY);
+    if (!raw) return INITIAL_INQUIRY_ITEMS;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : INITIAL_CART_ITEMS;
+    return Array.isArray(parsed) ? parsed : INITIAL_INQUIRY_ITEMS;
   } catch {
-    return INITIAL_CART_ITEMS;
+    return INITIAL_INQUIRY_ITEMS;
+  }
+}
+
+function loadStoredInquiries(): InquiryRecord[] {
+  try {
+    const raw = window.localStorage.getItem(INQUIRIES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
   }
 }
 
@@ -47,37 +73,43 @@ function loadStoredOrders(): OrderRecord[] {
 }
 
 export default function App() {
-  const [route, setRoute] = useState<PageRoute>('landing');
+  const [route, setRoute] = useState<PageRoute>('home');
   const [catalogFilter, setCatalogFilter] = useState<CatalogueFilter>('all');
-  const [selectedProduct, setSelectedProduct] = useState<Product>(PRODUCTS[1]);
-  const [cart, setCart] = useState<CartItem[]>(loadStoredCart);
-  const [orders, setOrders] = useState<OrderRecord[]>(loadStoredOrders);
+  const [selectedProduct] = useState<Product>(PRODUCTS[0]);
+  const [activeOutfit, setActiveOutfit] = useState<OutfitLook | null>(null);
+  const [inquiryItems, setInquiryItems] = useState<InquiryItem[]>(loadStoredInquiryItems);
+  const [inquiries, setInquiries] = useState<InquiryRecord[]>(loadStoredInquiries);
+  const [orders] = useState<OrderRecord[]>(loadStoredOrders);
   const [trackingQuery, setTrackingQuery] = useState('');
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      window.localStorage.setItem(
+        INQUIRY_ITEMS_STORAGE_KEY,
+        JSON.stringify(inquiryItems)
+      );
     } catch {
       // ignore storage quota errors
     }
-  }, [cart]);
+  }, [inquiryItems]);
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+      window.localStorage.setItem(
+        INQUIRIES_STORAGE_KEY,
+        JSON.stringify(inquiries)
+      );
     } catch {
       // ignore storage quota errors
     }
-  }, [orders]);
+  }, [inquiries]);
 
   useEffect(() => {
     if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 2600);
+    const timer = window.setTimeout(() => setToast(null), 2800);
     return () => window.clearTimeout(timer);
   }, [toast]);
-
-  const bagCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   const handleNavigate = (nextRoute: PageRoute, filter?: CatalogueFilter) => {
     setRoute(nextRoute);
@@ -94,81 +126,80 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSelectProduct = (product: Product) => {
-    setSelectedProduct(product);
-    setRoute('product');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleAddToBag = (
-    product: Product,
-    size: string,
-    colorway: string,
-    quantity: number
+  const handleAddOutfitToInquiry = (
+    outfit: OutfitLook,
+    colorName: string,
+    colorHex: string,
+    size: string
   ) => {
-    const key = `${product.id}::${colorway}::${size}`;
-    setCart((prev) => {
-      const existing = prev.find((item) => item.key === key);
-      if (existing) {
-        return prev.map((item) =>
-          item.key === key
-            ? { ...item, quantity: item.quantity + quantity }
-            : item
-        );
-      }
+    const key = `${outfit.id}::${colorName}::${size}`;
+    setInquiryItems((prev) => {
+      if (prev.some((item) => item.key === key)) return prev;
       return [
-        ...prev,
         {
           key,
-          productId: product.id,
-          name: product.name,
-          subtitle: product.subtitle,
-          price: product.price,
-          image: product.image,
-          fallbackType: product.fallbackType,
-          size,
-          colorway,
-          quantity,
+          outfitId: outfit.id,
+          name: outfit.name,
+          tagline: outfit.tagline,
+          image: outfit.image,
+          objectPosition: outfit.hotspot?.objectPosition || outfit.objectPosition,
+          selectedColor: colorName,
+          selectedColorHex: colorHex,
+          selectedSize: size,
+          availableSizes: outfit.sizes,
+          fabricType: outfit.fabricType,
         },
+        ...prev,
       ];
     });
-    setToast(`Added ${product.name} (${size}) to bag`);
+    setToast(`Saved ${outfit.name} (${colorName}, ${size}) to inquiry list`);
   };
 
-  const handleUpdateQty = (key: string, delta: number) => {
-    setCart((prev) =>
-      prev
-        .map((item) =>
-          item.key === key
-            ? { ...item, quantity: Math.max(0, item.quantity + delta) }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
+  const handleInquireNow = (
+    outfit: OutfitLook,
+    colorName: string,
+    colorHex: string,
+    size: string
+  ) => {
+    handleAddOutfitToInquiry(outfit, colorName, colorHex, size);
+    setActiveOutfit(null);
+    handleNavigate('inquiry');
+  };
+
+  const handleRemoveInquiryItem = (key: string) => {
+    setInquiryItems((prev) => prev.filter((item) => item.key !== key));
+  };
+
+  const handleUpdateInquirySize = (key: string, size: string) => {
+    setInquiryItems((prev) =>
+      prev.map((item) => (item.key === key ? { ...item, selectedSize: size } : item))
     );
   };
 
-  const handleRemove = (key: string) => {
-    setCart((prev) => prev.filter((item) => item.key !== key));
+  const handleSubmitInquiry = (record: InquiryRecord) => {
+    setInquiries((prev) => [record, ...prev]);
+    setInquiryItems([]);
+    setToast(`Inquiry ${record.id} submitted!`);
   };
 
-  const handlePlaceOrder = (order: OrderRecord) => {
-    setOrders((prev) => [order, ...prev]);
-    setCart([]);
-  };
-
-  const handleTrackOrder = (orderId: string) => {
-    setTrackingQuery(orderId);
-    setRoute('shipping');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleLegacyAddToInquiry = (
+    product: Product,
+    size: string,
+    colorway: string
+  ) => {
+    const matched = OUTFIT_LOOKS.find((l) => l.id === product.id) || OUTFIT_LOOKS[0];
+    const colorObj =
+      matched.colorways.find((c) => c.name === colorway) || matched.colorways[0];
+    handleAddOutfitToInquiry(matched, colorObj.name, colorObj.hex, size);
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
       <Header
         currentRoute={route}
-        bagCount={bagCount}
+        inquiryCount={inquiryItems.length}
         onNavigate={handleNavigate}
-        onOpenBag={() => handleNavigate('checkout')}
+        onOpenInquiry={() => handleNavigate('inquiry')}
       />
 
       <main id="top" className="flex-1">
@@ -178,7 +209,7 @@ export default function App() {
 
         {route === 'home' && (
           <HomeView
-            onSelectProduct={handleSelectProduct}
+            onSelectOutfit={setActiveOutfit}
             onNavigate={handleNavigate}
           />
         )}
@@ -187,7 +218,7 @@ export default function App() {
           <CatalogueView
             key={`shop-${catalogFilter}`}
             initialFilter={catalogFilter}
-            onSelectProduct={handleSelectProduct}
+            onSelectOutfit={setActiveOutfit}
           />
         )}
 
@@ -195,33 +226,34 @@ export default function App() {
           <CatalogueView
             key="compression-only"
             initialFilter="compression"
-            onSelectProduct={handleSelectProduct}
+            onSelectOutfit={setActiveOutfit}
           />
         )}
 
         {route === 'product' && (
           <ProductDetailView
             product={selectedProduct}
-            onAddToBag={handleAddToBag}
-            onOpenBag={() => handleNavigate('checkout')}
+            onAddToBag={(product, size, colorway) =>
+              handleLegacyAddToInquiry(product, size, colorway)
+            }
+            onOpenBag={() => handleNavigate('inquiry')}
             onNavigate={handleNavigate}
           />
         )}
 
-        {route === 'checkout' && (
-          <CheckoutView
-            items={cart}
-            onUpdateQty={handleUpdateQty}
-            onRemove={handleRemove}
-            onPlaceOrder={handlePlaceOrder}
-            onTrackOrder={handleTrackOrder}
+        {route === 'inquiry' && (
+          <InquiryView
+            items={inquiryItems}
+            onRemoveItem={handleRemoveInquiryItem}
+            onUpdateSize={handleUpdateInquirySize}
+            onSubmitInquiry={handleSubmitInquiry}
             onNavigate={handleNavigate}
           />
         )}
 
         {route === 'lookbook' && (
           <LookbookView
-            onSelectProduct={handleSelectProduct}
+            onSelectOutfit={setActiveOutfit}
             onNavigate={handleNavigate}
           />
         )}
@@ -255,27 +287,35 @@ export default function App() {
 
       <Footer
         onNavigate={handleNavigate}
-        onOpenBag={() => handleNavigate('checkout')}
+        onOpenInquiry={() => handleNavigate('inquiry')}
       />
 
-      {/* Non-intrusive add-to-bag toast */}
+      {/* Interactive Outfit Inspector Pop-up */}
+      <OutfitModal
+        outfit={activeOutfit}
+        onClose={() => setActiveOutfit(null)}
+        onAddToInquiry={handleAddOutfitToInquiry}
+        onInquireNow={handleInquireNow}
+      />
+
+      {/* Subtle Toast Notification */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-light-primary text-light-on-primary shadow-lg flex items-center gap-2 font-label text-xs font-semibold uppercase tracking-wider whitespace-nowrap"
+          className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 pl-4 pr-3 py-2.5 rounded-full bg-wine-core text-white shadow-2xl border border-sun-pop/40 font-label text-xs font-bold"
         >
-          <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>{toast}</span>
+          <Check className="w-4 h-4 text-sun-pop shrink-0" aria-hidden="true" />
+          <span className="max-w-[260px] truncate">{toast}</span>
           <button
             type="button"
             onClick={() => {
               setToast(null);
-              handleNavigate('checkout');
+              handleNavigate('inquiry');
             }}
-            className="ml-2 underline underline-offset-2 text-amber-drop"
+            className="ml-1 px-3 py-1 rounded-full bg-sun-pop text-wine-core font-extrabold hover:bg-white transition-colors whitespace-nowrap"
           >
-            View Bag
+            View Inquiry
           </button>
         </div>
       )}

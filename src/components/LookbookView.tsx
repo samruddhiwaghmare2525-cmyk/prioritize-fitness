@@ -1,115 +1,82 @@
-import { ArrowRight } from 'lucide-react';
-import { HERO_IMAGE, LOOKBOOK_IMAGE, PRODUCTS } from '../data/catalog';
-import type { PageRoute, Product } from '../types/store';
+import { ArrowRight, Plus } from 'lucide-react';
+import { OUTFIT_LOOKS } from '../data/catalog';
+import type { OutfitLook, PageRoute } from '../types/store';
 import { ProductVisual } from './ProductVisual';
 
 interface LookbookViewProps {
-  onSelectProduct: (product: Product) => void;
+  onSelectOutfit: (outfit: OutfitLook) => void;
   onNavigate: (route: PageRoute) => void;
 }
 
-export function LookbookView({ onSelectProduct, onNavigate }: LookbookViewProps) {
-  const featured = PRODUCTS.slice(0, 4);
+export function LookbookView({ onSelectOutfit, onNavigate }: LookbookViewProps) {
+  const featured = OUTFIT_LOOKS.filter((o) => o.sourceGroup === 'featured');
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-5 space-y-5">
-          <p className="font-label text-xs font-semibold uppercase tracking-widest text-light-secondary">
-            Campaign 01 · Editorial Lookbook
-          </p>
-          <h1 className="font-display font-extrabold text-4xl sm:text-5xl text-light-on-surface leading-tight text-balance">
-            What Your Movement Needs.
-          </h1>
-          <p className="font-body text-lg text-light-on-surface-variant leading-relaxed">
-            Photographed in natural studio warmth and terracotta track light.
-            Drop 01 distills our training uniform down to six purposeful pieces.
-          </p>
-          <button
-            type="button"
-            onClick={() => onNavigate('shop')}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-sm font-semibold uppercase tracking-wider hover:bg-light-primary-container transition-colors"
-          >
-            <span>Shop All 6 Pieces</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-light-outline-variant">
-          <ProductVisual
-            src={HERO_IMAGE}
-            alt="Prioritize Campaign 01 studio editorial"
-            className="w-full aspect-[16/9] object-cover"
-          />
-        </div>
+    <div className="hazy-dark-band text-white pb-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 space-y-4">
+        <p className="font-label text-xs sm:text-sm font-bold tracking-wider text-sun-pop">
+          Campaign 01 · Bright &amp; Hazy Editorial
+        </p>
+        <h1 className="font-funky font-extrabold text-4xl sm:text-6xl lg:text-7xl leading-[0.98] text-balance max-w-4xl">
+          Color, motion, and sweat — shot loud.
+        </h1>
+        <p className="font-body text-lg text-white/85 max-w-2xl">
+          Click any portrait in the series to inspect the outfit&apos;s exact
+          colorway, sizing, fabric blend, and performance features.
+        </p>
       </section>
 
-      <section className="rounded-2xl overflow-hidden bg-blush-movement border border-light-primary grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        <div className="lg:col-span-7">
-          <ProductVisual
-            src={LOOKBOOK_IMAGE}
-            alt="Athlete mid-stride on outdoor terracotta running track"
-            className="w-full h-full object-cover min-h-[300px]"
-          />
-        </div>
-        <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between gap-6">
-          <p className="font-label text-xs font-semibold uppercase tracking-widest text-light-on-surface">
-            Look 02 · Early Track Intervals
-          </p>
-          <div className="space-y-3">
-            <h2 className="font-display font-bold text-3xl text-light-on-surface leading-tight">
-              Built for cadence and recovery.
-            </h2>
-            <p className="font-body text-base text-light-on-surface leading-relaxed">
-              Dense ribbed compression paired with chalk soles and espresso
-              neutrals — zero distractions when the clock starts.
-            </p>
-          </div>
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+        {featured.map((look, idx) => (
           <button
+            key={look.id}
             type="button"
-            onClick={() => onSelectProduct(PRODUCTS[0])}
-            className="w-fit inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-xs font-semibold uppercase tracking-wider"
+            onClick={() => onSelectOutfit(look)}
+            className={`group text-left rounded-[28px] overflow-hidden border border-white/15 hover:border-sun-pop transition-all duration-300 bg-white/5 flex flex-col ${
+              idx % 2 === 1 ? 'md:mt-10' : ''
+            }`}
           >
-            <span>Shop the Look</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <div className="relative w-full aspect-[4/5] overflow-hidden bg-wine-core">
+              <ProductVisual
+                src={look.image}
+                alt={look.imageAlt}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                style={{ objectPosition: look.objectPosition || 'center 20%' }}
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-wine-core/85 via-transparent to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                <div className="space-y-1">
+                  <p className="font-label text-xs font-bold text-sun-pop">
+                    {look.code} · {look.colorLabel}
+                  </p>
+                  <h2 className="font-funky font-extrabold text-2xl sm:text-3xl leading-tight">
+                    {look.name}
+                  </h2>
+                  <p className="font-body text-sm text-white/80 max-w-md">
+                    {look.fabricType}
+                  </p>
+                </div>
+                <span className="shrink-0 w-11 h-11 rounded-full bg-sun-pop text-wine-core flex items-center justify-center group-hover:bg-blaze-orange group-hover:text-white transition-colors">
+                  <Plus className="w-5 h-5" aria-hidden="true" />
+                </span>
+              </div>
+            </div>
           </button>
-        </div>
+        ))}
       </section>
 
-      <section className="space-y-6">
-        <h2 className="font-display font-bold text-3xl text-light-on-surface">
-          Featured Pairings
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 text-center space-y-5">
+        <h2 className="font-funky font-extrabold text-3xl sm:text-5xl text-sun-pop">
+          Ready to ask about a fit?
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {featured.map((product, index) => (
-            <button
-              key={product.id}
-              type="button"
-              onClick={() => onSelectProduct(product)}
-              className="group text-left flex flex-col gap-3"
-            >
-              <div className="aspect-[3/4] rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
-                <ProductVisual
-                  src={product.image}
-                  alt={product.imageAlt}
-                  fallbackType={product.fallbackType}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div>
-                <p className="font-label text-[11px] font-semibold uppercase tracking-widest text-light-secondary">
-                  0{index + 1}. {product.dropTag}
-                </p>
-                <p className="font-title font-semibold text-base text-light-on-surface">
-                  {product.name}
-                </p>
-                <p className="font-body text-sm text-light-on-surface-variant tabular-nums">
-                  ${product.price.toFixed(2)}
-                </p>
-              </div>
-            </button>
-          ))}
-        </div>
+        <button
+          type="button"
+          onClick={() => onNavigate('inquiry')}
+          className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-blaze-orange text-white font-label text-sm sm:text-base font-extrabold hover:bg-white hover:text-wine-core transition-colors shadow-lg"
+        >
+          <span>Go to Inquiry Page</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </button>
       </section>
     </div>
   );

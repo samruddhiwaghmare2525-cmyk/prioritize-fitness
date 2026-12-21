@@ -1,172 +1,138 @@
-import { useMemo, useState } from 'react';
-import { PRODUCTS } from '../data/catalog';
-import type { CatalogueFilter, Product } from '../types/store';
+import { useState } from 'react';
+import { Plus } from 'lucide-react';
+import { OUTFIT_LOOKS } from '../data/catalog';
+import type { CatalogueFilter, OutfitLook } from '../types/store';
 import { ProductVisual } from './ProductVisual';
 
 interface CatalogueViewProps {
-  initialFilter: CatalogueFilter;
-  onSelectProduct: (product: Product) => void;
+  initialFilter?: CatalogueFilter;
+  onSelectOutfit: (outfit: OutfitLook) => void;
 }
 
-const FILTER_CHIPS: { id: CatalogueFilter; label: string }[] = [
-  { id: 'all', label: `All (${PRODUCTS.length})` },
-  { id: 'men', label: 'Men' },
+const FILTERS: { id: CatalogueFilter; label: string }[] = [
+  { id: 'all', label: 'All Looks' },
   { id: 'women', label: 'Women' },
-  { id: 'compression', label: 'Compression Fit' },
-  { id: 'accessories', label: 'Accessories & Footwear' },
+  { id: 'men', label: 'Men' },
+  { id: 'compression', label: 'Compression' },
+  { id: 'track', label: 'Track' },
+  { id: 'studio', label: 'Studio' },
 ];
 
-const BADGE_CLASSES: Record<Product['catalogueBadgeVariant'], string> = {
-  amber: 'bg-amber-drop text-light-on-surface',
-  light: 'bg-light-surface-container-lowest text-light-on-surface',
-  forest: 'bg-forest-track text-light-on-tertiary',
-  blush: 'bg-blush-movement text-light-on-surface',
-  lime: 'bg-lime-track text-light-on-surface',
-};
-
-type SortKey = 'featured' | 'price-asc' | 'price-desc';
-
 export function CatalogueView({
-  initialFilter,
-  onSelectProduct,
+  initialFilter = 'all',
+  onSelectOutfit,
 }: CatalogueViewProps) {
   const [filter, setFilter] = useState<CatalogueFilter>(initialFilter);
-  const [sort, setSort] = useState<SortKey>('featured');
 
-  const items = useMemo(() => {
-    const base =
-      filter === 'all'
-        ? PRODUCTS
-        : PRODUCTS.filter((p) => p.collections.includes(filter));
-    if (sort === 'price-asc') return [...base].sort((a, b) => a.price - b.price);
-    if (sort === 'price-desc') return [...base].sort((a, b) => b.price - a.price);
-    return base;
-  }, [filter, sort]);
+  const visibleLooks =
+    filter === 'all'
+      ? OUTFIT_LOOKS
+      : OUTFIT_LOOKS.filter((look) => look.collections.includes(filter));
 
   return (
-    <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-      {/* Category Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-light-outline-variant mb-8">
-        <div className="flex flex-col gap-1.5">
-          <span className="font-label text-xs font-semibold uppercase tracking-widest text-light-secondary">
-            Catalogue · {items.length} {items.length === 1 ? 'Product' : 'Products'}
-          </span>
-          <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-[44px] leading-tight tracking-tight text-light-on-surface">
-            Men, Women &amp; Compression
-          </h1>
-          <p className="font-body text-[15px] text-light-on-surface-variant">
-            Filter by collection or fit type—compression, oversized, or slim
-            athletic.
-          </p>
-        </div>
+    <div className="hazy-soft-wash pb-20">
+      <section className="hazy-hero-bg text-white py-14 sm:py-16 relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="hazy-grain pointer-events-none absolute inset-0 opacity-35"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <p className="font-label text-xs sm:text-sm font-bold tracking-wider text-sun-pop">
+              Outfit Archive · {visibleLooks.length} Looks
+            </p>
+            <h1 className="font-funky font-extrabold text-4xl sm:text-6xl leading-[1.02] text-balance">
+              All Outfits &amp; Sets.
+            </h1>
+            <p className="font-body text-base sm:text-lg text-white/90">
+              Tap any outfit to pop open its color options, sizes, fabric
+              composition, and standout features.
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <label
-            htmlFor="sort-select"
-            className="font-label text-xs font-medium uppercase tracking-wider text-light-on-surface-variant"
-          >
-            Sort
-          </label>
-          <select
-            id="sort-select"
-            value={sort}
-            onChange={(e) => setSort(e.target.value as SortKey)}
-            className="rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-xs font-semibold px-4 py-2 cursor-pointer"
-          >
-            <option value="featured">Featured</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-          </select>
-        </div>
-      </div>
-
-      {/* Filter Chips */}
-      <div
-        id="compression"
-        className="flex flex-wrap items-center gap-2 mb-8"
-        role="group"
-        aria-label="Category filters"
-      >
-        {FILTER_CHIPS.map((chip) => {
-          const active = filter === chip.id;
-          return (
-            <button
-              key={chip.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setFilter(chip.id)}
-              className={`px-4 py-2 rounded-full font-label text-xs font-semibold uppercase tracking-wider transition-colors duration-150 whitespace-nowrap ${
-                active
-                  ? 'bg-light-primary text-light-on-primary border border-light-primary'
-                  : 'border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary'
-              }`}
-            >
-              {chip.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Product Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-        {items.map((product) => (
-          <article
-            key={product.id}
-            className="flex flex-col justify-between gap-4 p-4 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary transition-all duration-200 hover:-translate-y-0.5"
-          >
-            <div className="flex flex-col gap-4">
-              <button
-                type="button"
-                onClick={() => onSelectProduct(product)}
-                className="group block relative aspect-[3/4] w-full rounded-sm overflow-hidden bg-light-surface-container-low text-left"
-                aria-label={`Select size for ${product.name}`}
-              >
-                <ProductVisual
-                  src={product.image}
-                  alt={product.name}
-                  fallbackType={product.fallbackType}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                />
-                <span
-                  className={`absolute top-2.5 left-2.5 px-2.5 py-1 rounded-sm font-label text-[11px] font-semibold uppercase tracking-wide ${
-                    BADGE_CLASSES[product.catalogueBadgeVariant]
+          <div className="flex flex-wrap gap-2">
+            {FILTERS.map((f) => {
+              const active = filter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setFilter(f.id)}
+                  className={`px-4 py-2 rounded-full font-label text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
+                    active
+                      ? 'bg-sun-pop text-wine-core shadow-md'
+                      : 'bg-white/15 text-white hover:bg-white/25 border border-white/25'
                   }`}
                 >
-                  {product.catalogueBadge}
-                </span>
-              </button>
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <button
-                    type="button"
-                    onClick={() => onSelectProduct(product)}
-                    className="text-left hover:text-light-secondary transition-colors"
-                  >
-                    <h2 className="font-title font-semibold text-base text-light-on-surface leading-snug">
-                      {product.name}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          {visibleLooks.map((look) => (
+            <button
+              key={look.id}
+              type="button"
+              onClick={() => onSelectOutfit(look)}
+              className="group text-left rounded-[24px] overflow-hidden bg-white border border-light-outline-variant hover:border-blaze-orange shadow-sm hover:shadow-xl transition-all duration-200 hover:-translate-y-1.5 flex flex-col"
+            >
+              <div className="relative w-full aspect-[3/4] overflow-hidden bg-wine-core">
+                <ProductVisual
+                  src={look.image}
+                  alt={look.imageAlt}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  style={{
+                    objectPosition:
+                      look.hotspot?.objectPosition ||
+                      look.objectPosition ||
+                      'center 20%',
+                  }}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-wine-core/75 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2 text-white">
+                  <div>
+                    <p className="font-label text-[11px] font-bold text-sun-pop">
+                      {look.code} · {look.category}
+                    </p>
+                    <h2 className="font-funky font-bold text-xl leading-tight">
+                      {look.name}
                     </h2>
-                  </button>
-                  <p className="font-body text-[13px] text-light-on-surface-variant mt-0.5">
-                    {product.sizeSummary}
+                  </div>
+                  <span className="shrink-0 w-9 h-9 rounded-full bg-sun-pop text-wine-core flex items-center justify-center group-hover:bg-blaze-orange group-hover:text-white transition-colors">
+                    <Plus className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-5 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="font-body text-sm font-semibold text-wine-core truncate">
+                    {look.colorLabel} · {look.sizes.join(', ')}
+                  </p>
+                  <p className="font-body text-xs text-[#6B4138] truncate mt-0.5">
+                    {look.fabricType}
                   </p>
                 </div>
-                <span className="font-label text-sm font-semibold text-light-on-surface tabular-nums shrink-0 pt-0.5">
-                  ${product.price.toFixed(2)}
-                </span>
+                <div className="flex -space-x-1.5 shrink-0">
+                  {look.colorways.slice(0, 3).map((cw) => (
+                    <span
+                      key={cw.id}
+                      className="w-4 h-4 rounded-full border border-white shadow-sm"
+                      style={{ backgroundColor: cw.hex }}
+                      aria-hidden="true"
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onSelectProduct(product)}
-              className="w-full text-center py-2.5 px-4 rounded-full bg-light-primary text-light-on-primary font-label text-xs font-semibold uppercase tracking-wider hover:bg-light-primary-container transition-colors duration-150"
-            >
-              Select Size
             </button>
-          </article>
-        ))}
-      </div>
-    </section>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }
