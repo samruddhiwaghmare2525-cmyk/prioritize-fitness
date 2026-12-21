@@ -17,6 +17,7 @@ export type PageRoute =
   | 'product'
   | 'inquiry'
   | 'lookbook'
+  | 'blog'
   | 'size-guide'
   | 'story'
   | 'shipping'
@@ -165,4 +166,50 @@ export interface FaqItem {
   category: 'Orders' | 'Sizing' | 'Shipping' | 'Returns';
   question: string;
   answer: string;
+}
+
+export interface BlogSection {
+  heading: string;
+  paragraphs: string[];
+  subHeading?: string;
+  subParagraph?: string;
+  pullQuote?: string;
+  bullets?: string[];
+}
+
+export interface ExternalReference {
+  label: string;
+  url: string;
+  source: string;
+}
+
+export interface BlogArticle {
+  id: string;
+  slug: string;
+  seoTitle: string;
+  seoDescription: string;
+  searchIntent: 'Informational' | 'Commercial' | 'Transactional' | 'Navigational';
+  intentSummary: string;
+  targetKeywords: string[];
+  issue: string;
+  category: string;
+  title: string;
+  subtitle: string;
+  author: string;
+  authorRole: string;
+  date: string;
+  readTime: string;
+  coverImage: string;
+  coverAlt: string;
+  objectPosition?: string;
+  secondaryImage: string;
+  secondaryAlt: string;
+  accentBg: string;
+  accentText: string;
+  relatedOutfitIds: string[];
+  intro: string;
+  priceNote: string;
+  sections: BlogSection[];
+  keyTakeaways: string[];
+  externalLinks: ExternalReference[];
 }

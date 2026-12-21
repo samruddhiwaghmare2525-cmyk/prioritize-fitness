@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, MessageSquareHeart, X } from 'lucide-react';
 import type { PageRoute } from '../types/store';
+import { getPathForRoute } from '../utils/seo';
 
 interface HeaderProps {
   currentRoute: PageRoute;
@@ -13,7 +14,7 @@ const NAV_ITEMS: { label: string; route: PageRoute }[] = [
   { label: 'Home', route: 'home' },
   { label: 'Outfits', route: 'shop' },
   { label: 'Lookbook', route: 'lookbook' },
-  { label: 'Size Guide', route: 'size-guide' },
+  { label: 'Journal', route: 'blog' },
   { label: 'Our Story', route: 'story' },
 ];
 
@@ -52,16 +53,19 @@ export function Header({
       <header className="bg-[#FFF6EC]/92 backdrop-blur-md border-b border-light-outline-variant/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Brand wordmark */}
-          <button
-            type="button"
-            onClick={() => handleNav('home')}
+          <a
+            href={getPathForRoute('home')}
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav('home');
+            }}
             className="font-funky font-extrabold text-[28px] leading-none tracking-tight text-wine-core hover:text-blaze-orange transition-colors whitespace-nowrap shrink-0"
             aria-label="Prioritize home"
           >
             pr<span className="macron-i">i</span>or
             <span className="macron-i">i</span>t
             <span className="macron-i">i</span>ze
-          </button>
+          </a>
 
           {/* Zone 2: Clean single-line navigation links */}
           <nav
@@ -73,10 +77,13 @@ export function Header({
                 currentRoute === item.route ||
                 (item.route === 'shop' && currentRoute === 'compression');
               return (
-                <button
+                <a
                   key={item.route}
-                  type="button"
-                  onClick={() => handleNav(item.route)}
+                  href={getPathForRoute(item.route)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNav(item.route);
+                  }}
                   className={`font-label text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 pb-0.5 border-b-2 ${
                     isActive
                       ? 'text-blaze-orange border-blaze-orange'
@@ -84,7 +91,7 @@ export function Header({
                   }`}
                 >
                   {item.label}
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -126,10 +133,13 @@ export function Header({
             {NAV_ITEMS.map((item) => {
               const isActive = currentRoute === item.route;
               return (
-                <button
+                <a
                   key={item.route}
-                  type="button"
-                  onClick={() => handleNav(item.route)}
+                  href={getPathForRoute(item.route)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNav(item.route);
+                  }}
                   className={`text-left px-4 py-2.5 rounded-xl font-label text-sm font-bold transition-colors ${
                     isActive
                       ? 'bg-wine-core text-sun-pop'
@@ -137,7 +147,7 @@ export function Header({
                   }`}
                 >
                   {item.label}
-                </button>
+                </a>
               );
             })}
           </nav>

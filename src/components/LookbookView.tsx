@@ -9,13 +9,11 @@ interface LookbookViewProps {
 }
 
 export function LookbookView({ onSelectOutfit, onNavigate }: LookbookViewProps) {
-  const featured = OUTFIT_LOOKS.filter((o) => o.sourceGroup === 'featured');
-
   return (
     <div className="hazy-dark-band text-white pb-20">
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 space-y-4">
         <p className="font-label text-xs sm:text-sm font-bold tracking-wider text-sun-pop">
-          Campaign 01 · Bright &amp; Hazy Editorial
+          Campaign 01 · 12 Unique Portraits
         </p>
         <h1 className="font-funky font-extrabold text-4xl sm:text-6xl lg:text-7xl leading-[0.98] text-balance max-w-4xl">
           Color, motion, and sweat — shot loud.
@@ -27,7 +25,7 @@ export function LookbookView({ onSelectOutfit, onNavigate }: LookbookViewProps) 
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-        {featured.map((look, idx) => (
+        {OUTFIT_LOOKS.map((look, idx) => (
           <button
             key={look.id}
             type="button"
@@ -40,19 +38,20 @@ export function LookbookView({ onSelectOutfit, onNavigate }: LookbookViewProps) 
               <ProductVisual
                 src={look.image}
                 alt={look.imageAlt}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                style={{ objectPosition: look.objectPosition || 'center 20%' }}
+                loading="eager"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                style={{ objectPosition: look.objectPosition || 'center 18%' }}
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-wine-core/85 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                <div className="space-y-1">
+              <div className="relative z-10 h-full flex items-end justify-between gap-4 p-5">
+                <div className="space-y-1 min-w-0">
                   <p className="font-label text-xs font-bold text-sun-pop">
                     {look.code} · {look.colorLabel}
                   </p>
                   <h2 className="font-funky font-extrabold text-2xl sm:text-3xl leading-tight">
                     {look.name}
                   </h2>
-                  <p className="font-body text-sm text-white/80 max-w-md">
+                  <p className="font-body text-sm text-white/80 max-w-md truncate">
                     {look.fabricType}
                   </p>
                 </div>

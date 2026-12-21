@@ -65,27 +65,25 @@ export function OutfitModal({
       />
 
       {/* Pop-up Card */}
-      <div className="pop-modal relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-[28px] bg-[#FFF8F1] text-espresso-ink shadow-2xl border border-white/60 grid grid-cols-1 md:grid-cols-12 overflow-hidden">
+      <div className="pop-modal relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-[28px] bg-[#FFF8F1] text-espresso-ink shadow-2xl border border-white/60 grid grid-cols-1 md:grid-cols-12">
         {/* Close button */}
         <button
           type="button"
           onClick={onClose}
           aria-label="Close pop-up"
-          className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-wine-core text-white hover:bg-blaze-orange transition-colors flex items-center justify-center shadow-lg"
+          className="absolute top-3.5 right-3.5 z-20 w-10 h-10 rounded-full bg-wine-core text-white hover:bg-blaze-orange transition-colors flex items-center justify-center shadow-lg"
         >
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
 
-        {/* Left: Vibrant Hazy Outfit Photo */}
-        <div className="md:col-span-5 relative min-h-[290px] md:min-h-[540px] bg-wine-core overflow-hidden">
+        {/* Left: Unique Outfit Photo with rock-solid mobile aspect sizing */}
+        <div className="md:col-span-5 relative aspect-[4/5] md:aspect-auto md:min-h-[540px] bg-wine-core overflow-hidden rounded-t-[28px] md:rounded-t-none md:rounded-l-[28px]">
           <ProductVisual
             src={outfit.image}
             alt={outfit.imageAlt}
-            className="w-full h-full object-cover"
-            style={{
-              objectPosition:
-                outfit.hotspot?.objectPosition || outfit.objectPosition || 'center 20%',
-            }}
+            loading="eager"
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ objectPosition: outfit.objectPosition || 'center 18%' }}
           />
           <div
             aria-hidden="true"
@@ -108,7 +106,7 @@ export function OutfitModal({
             <div className="pr-8">
               <p className="font-label text-xs font-semibold tracking-wider text-blaze-orange">
                 {outfit.sourceGroup === 'collage'
-                  ? 'Studio Collage Pick'
+                  ? 'Studio Spotlight Pick'
                   : 'Campaign Feature'}
                 <span aria-hidden="true"> · </span>
                 {outfit.category}
@@ -226,7 +224,7 @@ export function OutfitModal({
             </div>
           </div>
 
-          {/* Actions — Inquiry Only (No Payment Gateway) */}
+          {/* Actions — Inquiry Only */}
           <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-light-outline-variant/80">
             <button
               type="button"

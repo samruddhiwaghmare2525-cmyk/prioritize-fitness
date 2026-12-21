@@ -16,7 +16,7 @@ export function ProductVisual({
   fallbackType = 'apparel',
   className = 'w-full h-full object-cover',
   style,
-  loading = 'lazy',
+  loading = 'eager',
 }: ProductVisualProps) {
   const [failed, setFailed] = useState(false);
 
@@ -27,9 +27,10 @@ export function ProductVisual({
         alt={alt}
         referrerPolicy="no-referrer"
         loading={loading}
+        decoding="async"
         style={style}
         onError={() => setFailed(true)}
-        className={className}
+        className={`block ${className}`}
       />
     );
   }

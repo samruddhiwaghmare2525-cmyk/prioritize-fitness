@@ -401,12 +401,40 @@ export function ContactSupportView() {
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
   const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !message.trim()) return;
-    setSent(true);
+    setError('');
+    setSubmitting(true);
+    try {
+      const res = await fetch('https://formspree.io/f/mjyrajkr', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `Prioritize Contact Support — ${name.trim()}`,
+          recipient_email: 'samruddhiwaghmare2525@gmail.com',
+          name: name.trim(),
+          contact: contact.trim() || 'Not provided',
+          message: message.trim(),
+        }),
+      });
+      if (!res.ok) {
+        setError('Could not send your message right now. Please try again or email us directly.');
+        return;
+      }
+      setSent(true);
+    } catch {
+      setError('Network error while sending. Please email samruddhiwaghmare2525@gmail.com directly.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -446,8 +474,14 @@ export function ContactSupportView() {
             <h2 className="font-title font-semibold text-base text-light-on-surface">
               Email Support
             </h2>
-            <p className="font-body text-[15px] leading-[22px] text-light-on-surface-variant mt-1">
-              support@prioritizefitness.com · Replies within 12 hours
+            <p className="font-body text-[15px] leading-[22px] text-light-on-surface-variant mt-1 break-all">
+              <a
+                href="mailto:samruddhiwaghmare2525@gmail.com"
+                className="underline font-semibold text-light-primary hover:text-blaze-orange"
+              >
+                samruddhiwaghmare2525@gmail.com
+              </a>{' '}
+              · Replies within 12 hours
             </p>
           </div>
         </div>
@@ -457,10 +491,11 @@ export function ContactSupportView() {
             <div className="py-10 text-center space-y-3">
               <CheckCircle2 className="w-10 h-10 text-success mx-auto" aria-hidden="true" />
               <h2 className="font-title font-semibold text-xl text-light-on-surface">
-                Message Received
+                Message Sent!
               </h2>
               <p className="font-body text-[15px] text-light-on-surface-variant max-w-sm mx-auto">
-                Thanks, {name}. Our support team will reply within 12 hours.
+                Thanks, {name}. Your message was delivered via Formspree to
+                samruddhiwaghmare2525@gmail.com.
               </p>
               <button
                 type="button"
@@ -474,16 +509,30 @@ export function ContactSupportView() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <form
+              onSubmit={handleSubmit}
+              action="https://formspree.io/f/mjyrajkr"
+              method="POST"
+              className="flex flex-col gap-4"
+            >
               <h2 className="font-title font-semibold text-xl text-light-on-surface">
                 Send a Message
               </h2>
+              {error && (
+                <p
+                  role="alert"
+                  className="p-3 rounded-lg bg-light-error-container text-light-on-error-container font-body text-sm font-semibold"
+                >
+                  {error}
+                </p>
+              )}
               <label className="flex flex-col gap-1">
                 <span className="font-label text-xs font-medium uppercase tracking-wider text-light-on-surface-variant">
-                  Name
+                  Name *
                 </span>
                 <input
                   type="text"
+                  name="name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -497,6 +546,7 @@ export function ContactSupportView() {
                 </span>
                 <input
                   type="text"
+                  name="contact"
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
                   placeholder="you@domain.com"
@@ -505,9 +555,10 @@ export function ContactSupportView() {
               </label>
               <label className="flex flex-col gap-1">
                 <span className="font-label text-xs font-medium uppercase tracking-wider text-light-on-surface-variant">
-                  How can we help?
+                  How can we help? *
                 </span>
                 <textarea
+                  name="message"
                   rows={4}
                   required
                   value={message}
@@ -518,9 +569,10 @@ export function ContactSupportView() {
               </label>
               <button
                 type="submit"
-                className="self-start px-8 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-sm font-semibold uppercase tracking-wider hover:bg-light-primary-container transition-colors"
+                disabled={submitting}
+                className="self-start px-8 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-sm font-semibold uppercase tracking-wider hover:bg-light-primary-container transition-colors disabled:opacity-65 disabled:cursor-not-allowed"
               >
-                Send Message
+                {submitting ? 'Sending...' : 'Send Message'}
               </button>
             </form>
           )}

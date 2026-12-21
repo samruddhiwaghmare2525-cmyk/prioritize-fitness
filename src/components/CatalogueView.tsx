@@ -39,7 +39,7 @@ export function CatalogueView({
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <p className="font-label text-xs sm:text-sm font-bold tracking-wider text-sun-pop">
-              Outfit Archive · {visibleLooks.length} Looks
+              Outfit Archive · {visibleLooks.length} Unique Looks
             </p>
             <h1 className="font-funky font-extrabold text-4xl sm:text-6xl leading-[1.02] text-balance">
               All Outfits &amp; Sets.
@@ -85,21 +85,19 @@ export function CatalogueView({
                 <ProductVisual
                   src={look.image}
                   alt={look.imageAlt}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="eager"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   style={{
-                    objectPosition:
-                      look.hotspot?.objectPosition ||
-                      look.objectPosition ||
-                      'center 20%',
+                    objectPosition: look.objectPosition || 'center 18%',
                   }}
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-wine-core/75 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2 text-white">
-                  <div>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-wine-core/80 via-transparent to-transparent" />
+                <div className="relative z-10 h-full flex items-end justify-between gap-2 p-4 sm:p-5 text-white">
+                  <div className="min-w-0">
                     <p className="font-label text-[11px] font-bold text-sun-pop">
                       {look.code} · {look.category}
                     </p>
-                    <h2 className="font-funky font-bold text-xl leading-tight">
+                    <h2 className="font-funky font-bold text-xl leading-tight truncate">
                       {look.name}
                     </h2>
                   </div>

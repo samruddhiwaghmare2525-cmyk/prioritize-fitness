@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
+import { BlogView } from './components/BlogView';
 import { CatalogueView } from './components/CatalogueView';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -19,12 +20,18 @@ import { LookbookView } from './components/LookbookView';
 import { OutfitModal } from './components/OutfitModal';
 import { ProductDetailView } from './components/ProductDetailView';
 import { SizeGuideView } from './components/SizeGuideView';
+import { BLOG_ARTICLES } from './data/blog';
 import {
   INITIAL_INQUIRY_ITEMS,
   OUTFIT_LOOKS,
   PRODUCTS,
   SAMPLE_ORDERS,
 } from './data/catalog';
+import {
+  applyRouteSeo,
+  getPathForRoute,
+  resolveRouteFromPath,
+} from './utils/seo';
 import type {
   CatalogueFilter,
   InquiryItem,
@@ -35,7 +42,7 @@ import type {
   Product,
 } from './types/store';
 
-const INQUIRY_ITEMS_STORAGE_KEY = 'prioritize_inquiry_items_v1';
+const INQUIRY_ITEMS_STORAGE_KEY = 'prioritize_inquiry_items_v2';
 const INQUIRIES_STORAGE_KEY = 'prioritize_inquiries_v1';
 const ORDERS_STORAGE_KEY = 'prioritize_orders_v2';
 
@@ -73,10 +80,18 @@ function loadStoredOrders(): OrderRecord[] {
 }
 
 export default function App() {
-  const [route, setRoute] = useState<PageRoute>('home');
+  const initialLocation =
+    typeof window !== 'undefined'
+      ? resolveRouteFromPath(window.location.pathname, BLOG_ARTICLES)
+      : { route: 'home' as PageRoute, articleId: null };
+
+  const [route, setRoute] = useState<PageRoute>(initialLocation.route);
   const [catalogFilter, setCatalogFilter] = useState<CatalogueFilter>('all');
   const [selectedProduct] = useState<Product>(PRODUCTS[0]);
   const [activeOutfit, setActiveOutfit] = useState<OutfitLook | null>(null);
+  const [activeArticleId, setActiveArticleId] = useState<string | null>(
+    initialLocation.articleId
+  );
   const [inquiryItems, setInquiryItems] = useState<InquiryItem[]>(loadStoredInquiryItems);
   const [inquiries, setInquiries] = useState<InquiryRecord[]>(loadStoredInquiries);
   const [orders] = useState<OrderRecord[]>(loadStoredOrders);
@@ -111,6 +126,33 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [toast]);
 
+  // Keep <title>, meta description, canonical tag, OG/Twitter tags & JSON-LD synced
+  useEffect(() => {
+    const activeArticle =
+      route === 'blog' && activeArticleId
+        ? BLOG_ARTICLES.find((a) => a.id === activeArticleId) || null
+        : null;
+    applyRouteSeo(route, activeArticle);
+  }, [route, activeArticleId]);
+
+  // Listen to browser back/forward buttons for clean URL routing
+  useEffect(() => {
+    const onPopState = () => {
+      const next = resolveRouteFromPath(window.location.pathname, BLOG_ARTICLES);
+      setRoute(next.route);
+      setActiveArticleId(next.articleId);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const pushCleanUrl = (nextRoute: PageRoute, articleSlug?: string | null) => {
+    const path = getPathForRoute(nextRoute, articleSlug);
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+    }
+  };
+
   const handleNavigate = (nextRoute: PageRoute, filter?: CatalogueFilter) => {
     setRoute(nextRoute);
     if (filter) {
@@ -123,6 +165,18 @@ export default function App() {
     if (nextRoute !== 'shipping') {
       setTrackingQuery('');
     }
+    if (nextRoute !== 'blog') {
+      setActiveArticleId(null);
+    }
+    pushCleanUrl(nextRoute, null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenArticle = (articleId: string) => {
+    const match = BLOG_ARTICLES.find((a) => a.id === articleId);
+    setActiveArticleId(articleId);
+    setRoute('blog');
+    pushCleanUrl('blog', match?.slug || null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -211,6 +265,7 @@ export default function App() {
           <HomeView
             onSelectOutfit={setActiveOutfit}
             onNavigate={handleNavigate}
+            onOpenArticle={handleOpenArticle}
           />
         )}
 
@@ -255,6 +310,18 @@ export default function App() {
           <LookbookView
             onSelectOutfit={setActiveOutfit}
             onNavigate={handleNavigate}
+          />
+        )}
+
+        {route === 'blog' && (
+          <BlogView
+            initialArticleId={activeArticleId}
+            onSelectOutfit={setActiveOutfit}
+            onNavigate={handleNavigate}
+            onClearInitialArticle={() => {
+              setActiveArticleId(null);
+              pushCleanUrl('blog', null);
+            }}
           />
         )}
 

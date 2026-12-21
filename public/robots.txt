@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update sitemap URL if you connect a custom domain
+Sitemap: https://ais-pre-kk4ot5ysdmagcqyprpmccu-974150443092.asia-southeast1.run.app/sitemap.xml
