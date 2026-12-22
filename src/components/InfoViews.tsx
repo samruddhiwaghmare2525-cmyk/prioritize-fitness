@@ -31,7 +31,7 @@ export function StoryView() {
           <div className="lg:col-span-6 rounded-lg overflow-hidden border border-light-primary">
             <ProductVisual
               src={LOOKBOOK_IMAGE}
-              alt="Prioritize athletes in motion"
+              alt="Sprinter in mid-stride wearing the Midnight Tempo jet black sleeveless tank and split athletic shorts illuminated by vivid cobalt-blue night motion haze"
               className="w-full aspect-[4/3] object-cover"
             />
           </div>

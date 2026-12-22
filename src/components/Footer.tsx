@@ -1,5 +1,6 @@
 import type { PageRoute } from '../types/store';
 import { getPathForRoute } from '../utils/seo';
+import { PRIORITIZE_LOGO_SRC } from './BrandLogoBadge';
 
 interface FooterProps {
   onNavigate: (route: PageRoute) => void;
@@ -34,11 +35,16 @@ export function Footer({ onNavigate, onOpenInquiry }: FooterProps) {
                 e.preventDefault();
                 onNavigate('home');
               }}
-              className="font-funky font-extrabold text-3xl text-sun-pop hover:text-white transition-colors text-left w-fit"
+              aria-label="Prioritize Apparel home"
+              className="relative inline-flex items-center justify-center w-16 h-16 rounded-[15px] overflow-hidden bg-black border border-sun-pop/40 shadow-lg hover:scale-105 hover:-rotate-2 transition-transform"
             >
-              pr<span className="macron-i">i</span>or
-              <span className="macron-i">i</span>t
-              <span className="macron-i">i</span>ze
+              <img
+                src={PRIORITIZE_LOGO_SRC}
+                alt="Prioritize Apparel ESTD 2026 logo"
+                loading="eager"
+                decoding="async"
+                className="w-full h-full object-cover scale-[1.9] select-none pointer-events-none"
+              />
             </a>
             <p className="font-body text-sm text-white/75 leading-relaxed max-w-xs">
               ESTD 2026 · Prioritize fitness without compromising on aesthetics.

@@ -119,7 +119,7 @@ export function LandingView({ onNavigate }: LandingViewProps) {
           <div className="lg:col-span-6 rounded-lg overflow-hidden border border-light-outline">
             <ProductVisual
               src={HERO_IMAGE}
-              alt="Prioritize Drop 01 athletes"
+              alt="Athlete wearing the Trackside Glow bright butter-yellow halter athletic set on a vivid cobalt-blue outdoor running track in sunlight"
               className="w-full aspect-[4/3] object-cover"
             />
           </div>

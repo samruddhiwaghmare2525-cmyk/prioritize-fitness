@@ -65,13 +65,9 @@ export function HomeView({
           className="hazy-grain pointer-events-none absolute inset-0 opacity-45"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="hero-stage-reveal relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Copy Column */}
           <div className="lg:col-span-6 space-y-6">
-            <p className="font-label text-xs sm:text-sm font-semibold tracking-wider text-sun-pop">
-              Drop 01 · Interactive Lookbook · @prioritize_fitness
-            </p>
-
             <h1 className="font-funky font-extrabold text-[clamp(2.8rem,6.2vw,5.1rem)] leading-[0.98] tracking-[-0.03em] text-white text-balance">
               Prioritize fitness <em className="italic text-sun-pop">without</em> compromising on aesthetics.
             </h1>
@@ -121,26 +117,6 @@ export function HomeView({
               aria-hidden="true"
               className="spin-reverse-slower pointer-events-none absolute w-[320px] h-[320px] sm:w-[445px] sm:h-[445px] rounded-full border border-dashed border-sun-pop/40"
             />
-
-            {/* Rotating SVG editorial stamp orbiting top-right of hero photo */}
-            <div
-              aria-hidden="true"
-              className="spin-slow pointer-events-none absolute -top-3 right-1 sm:top-0 sm:right-2 z-30 w-24 h-24 sm:w-28 sm:h-28 text-sun-pop"
-            >
-              <svg viewBox="0 0 120 120" className="w-full h-full">
-                <defs>
-                  <path
-                    id="heroStampCircle"
-                    d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
-                  />
-                </defs>
-                <text className="fill-current font-label text-[10.5px] font-bold tracking-[0.18em] uppercase">
-                  <textPath href="#heroStampCircle">
-                    • DROP 01 • PRIORITIZE • ESTD 2026 •
-                  </textPath>
-                </text>
-              </svg>
-            </div>
 
             {/* Subtle floating geometric accent chips around photo frame */}
             <div
@@ -282,7 +258,7 @@ export function HomeView({
                 <div className="relative w-full aspect-[9/16] max-h-[820px] mx-auto overflow-hidden">
                 <ProductVisual
                   src={LOOK_IMAGES.studioCollage}
-                  alt="Multi-athlete studio outfit collage — click any numbered marker to inspect each outfit"
+                  alt="Multi-athlete studio outfit collage showcasing six Prioritize gym outfits including layered sports bras, halter sets, compression shorts, and athletic tanks with numbered markers to inspect color, size, and fabric"
                   loading="eager"
                   className="absolute inset-0 w-full h-full object-cover object-center"
                 />

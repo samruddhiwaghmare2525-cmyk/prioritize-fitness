@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Menu, MessageSquareHeart, X } from 'lucide-react';
 import type { PageRoute } from '../types/store';
 import { getPathForRoute } from '../utils/seo';
+import { BrandLogoBadge } from './BrandLogoBadge';
 
 interface HeaderProps {
   currentRoute: PageRoute;
@@ -52,19 +53,17 @@ export function Header({
 
       <header className="bg-[#FFF6EC]/92 backdrop-blur-md border-b border-light-outline-variant/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Brand wordmark */}
+          {/* Zone 1: Official Logo Emblem Only (no redundant text wordmark) */}
           <a
             href={getPathForRoute('home')}
             onClick={(e) => {
               e.preventDefault();
               handleNav('home');
             }}
-            className="font-funky font-extrabold text-[28px] leading-none tracking-tight text-wine-core hover:text-blaze-orange transition-colors whitespace-nowrap shrink-0"
-            aria-label="Prioritize home"
+            className="group inline-flex items-center shrink-0 rounded-[12px] focus-visible:outline-blaze-orange"
+            aria-label="Prioritize Apparel home"
           >
-            pr<span className="macron-i">i</span>or
-            <span className="macron-i">i</span>t
-            <span className="macron-i">i</span>ze
+            <BrandLogoBadge variant="header" />
           </a>
 
           {/* Zone 2: Clean single-line navigation links */}

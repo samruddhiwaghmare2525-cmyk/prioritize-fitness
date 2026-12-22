@@ -16,6 +16,7 @@ import {
 } from './components/InfoViews';
 import { InquiryView } from './components/InquiryView';
 import { LandingView } from './components/LandingView';
+import { LogoSplashIntro } from './components/LogoSplashIntro';
 import { LookbookView } from './components/LookbookView';
 import { OutfitModal } from './components/OutfitModal';
 import { ProductDetailView } from './components/ProductDetailView';
@@ -86,6 +87,9 @@ export default function App() {
       : { route: 'home' as PageRoute, articleId: null };
 
   const [route, setRoute] = useState<PageRoute>(initialLocation.route);
+  const [showSplash, setShowSplash] = useState<boolean>(
+    initialLocation.route === 'home'
+  );
   const [catalogFilter, setCatalogFilter] = useState<CatalogueFilter>('all');
   const [selectedProduct] = useState<Product>(PRODUCTS[0]);
   const [activeOutfit, setActiveOutfit] = useState<OutfitLook | null>(null);
@@ -249,6 +253,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
+      {showSplash && (
+        <LogoSplashIntro onComplete={() => setShowSplash(false)} />
+      )}
+
       <Header
         currentRoute={route}
         inquiryCount={inquiryItems.length}

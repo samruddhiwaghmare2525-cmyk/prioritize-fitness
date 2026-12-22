@@ -620,7 +620,7 @@ export function InquiryView({
                   <div className="relative w-20 aspect-[3/4] rounded-xl overflow-hidden shrink-0 bg-wine-core">
                     <ProductVisual
                       src={item.image}
-                      alt={item.name}
+                      alt={`${item.name} in ${item.selectedColor}, size ${item.selectedSize}, made from ${item.fabricType}`}
                       loading="eager"
                       className="absolute inset-0 w-full h-full object-cover"
                       style={{
