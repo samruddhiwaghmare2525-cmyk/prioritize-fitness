@@ -54,18 +54,26 @@ export function HomeView({
       <section className="hazy-hero-bg relative text-white overflow-hidden">
         <div
           aria-hidden="true"
-          className="orb-drift-a pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-sun-pop/30 blur-[90px]"
+          className="orb-drift-a pointer-events-none absolute -top-28 -left-28 w-[560px] h-[560px] rounded-full will-change-transform"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255,225,77,0.28) 0%, rgba(255,154,31,0.12) 40%, rgba(255,154,31,0) 70%)',
+          }}
         />
         <div
           aria-hidden="true"
-          className="orb-drift-b pointer-events-none absolute -bottom-28 right-[8%] w-[460px] h-[460px] rounded-full bg-sunset-coral/35 blur-[100px]"
+          className="orb-drift-b pointer-events-none absolute -bottom-32 right-[4%] w-[600px] h-[600px] rounded-full will-change-transform"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255,79,94,0.34) 0%, rgba(196,37,59,0.14) 44%, rgba(196,37,59,0) 72%)',
+          }}
         />
         <div
           aria-hidden="true"
           className="hazy-grain pointer-events-none absolute inset-0 opacity-45"
         />
 
-        <div className="hero-stage-reveal relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Copy Column */}
           <div className="lg:col-span-6 space-y-6">
             <h1 className="font-funky font-extrabold text-[clamp(2.8rem,6.2vw,5.1rem)] leading-[0.98] tracking-[-0.03em] text-white text-balance">

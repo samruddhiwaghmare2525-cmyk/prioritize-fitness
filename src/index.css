@@ -411,159 +411,58 @@
   animation: logoSpinPop 640ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Full-screen logo intro curtain choreography (inspired by beyondthegroove.app) */
-@keyframes splashLogoDrop {
+/* Smooth GPU-only splash ripple & sheen utilities (zero clip-path or blur stalls) */
+@keyframes splashRingSmooth {
   0% {
+    transform: translate3d(0, 0, 0) scale(0.96);
     opacity: 0;
-    transform: translate3d(0, -64px, 0) scale(0.54) rotate(-14deg);
   }
-  48% {
-    opacity: 1;
-    transform: translate3d(0, 6px, 0) scale(1.04) rotate(1.8deg);
-  }
-  72% {
-    transform: translate3d(0, -2px, 0) scale(0.99) rotate(-0.6deg);
+  18% {
+    opacity: 0.65;
   }
   100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
-  }
-}
-
-.splash-logo-drop {
-  animation: splashLogoDrop 860ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes splashLogoExit {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
+    transform: translate3d(0, 0, 0) scale(1.62);
     opacity: 0;
-    transform: translate3d(0, -56px, 0) scale(1.16);
   }
 }
 
-.splash-logo-exit {
-  animation: splashLogoExit 620ms cubic-bezier(0.7, 0, 0.25, 1) forwards;
+.splash-ring-smooth-a {
+  animation: splashRingSmooth 1350ms cubic-bezier(0.16, 1, 0.3, 1) 180ms forwards;
 }
 
-@keyframes splashCurtainExit {
+.splash-ring-smooth-b {
+  animation: splashRingSmooth 1450ms cubic-bezier(0.16, 1, 0.3, 1) 420ms forwards;
+}
+
+@keyframes splashSheenSmooth {
   0% {
-    clip-path: inset(0% 0% 0% 0%);
-  }
-  100% {
-    clip-path: inset(0% 0% 100% 0%);
-  }
-}
-
-.splash-curtain-exit {
-  animation: splashCurtainExit 700ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
-}
-
-@keyframes splashRingExpand {
-  0% {
-    transform: scale(0.92);
+    transform: translate3d(-150%, 0, 0) rotate(14deg);
     opacity: 0;
   }
   20% {
-    opacity: 0.78;
+    opacity: 0.9;
   }
-  100% {
-    transform: scale(1.75);
+  80%, 100% {
+    transform: translate3d(380%, 0, 0) rotate(14deg);
     opacity: 0;
   }
 }
 
-.splash-ring-one {
-  animation: splashRingExpand 1250ms cubic-bezier(0.16, 1, 0.3, 1) 240ms forwards;
-  opacity: 0;
-}
-
-.splash-ring-two {
-  animation: splashRingExpand 1350ms cubic-bezier(0.16, 1, 0.3, 1) 460ms forwards;
-  opacity: 0;
-}
-
-@keyframes splashAmbientGlow {
-  0% {
-    opacity: 0;
-    transform: scale(0.65);
-  }
-  55% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-  100% {
-    opacity: 0.85;
-    transform: scale(1);
-  }
-}
-
-.splash-ambient-glow {
-  animation: splashAmbientGlow 1200ms ease-out forwards;
-}
-
-@keyframes splashSheenSweep {
-  0%, 38% {
-    transform: translate3d(-150%, 0, 0) rotate(16deg);
-    opacity: 0;
-  }
-  52% {
-    opacity: 1;
-  }
-  88%, 100% {
-    transform: translate3d(380%, 0, 0) rotate(16deg);
-    opacity: 0;
-  }
-}
-
-.splash-sheen::after {
+.splash-sheen-smooth::after {
   content: "";
   position: absolute;
-  inset: -45% auto -45% -65%;
-  width: 52%;
+  inset: -40% auto -40% -65%;
+  width: 50%;
   background: linear-gradient(
     110deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 240, 200, 0.36) 48%,
+    rgba(255, 244, 210, 0.28) 50%,
     rgba(255, 255, 255, 0) 100%
   );
-  animation: splashSheenSweep 1500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+  animation: splashSheenSmooth 1150ms cubic-bezier(0.22, 1, 0.36, 1) 380ms forwards;
   pointer-events: none;
   z-index: 5;
-}
-
-@keyframes splashProgressFill {
-  from {
-    transform: scaleX(0);
-    transform-origin: left center;
-  }
-  to {
-    transform: scaleX(1);
-    transform-origin: left center;
-  }
-}
-
-.splash-progress-bar {
-  animation: splashProgressFill 1450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Smooth reveal of first hero slide directly beneath rising curtain */
-@keyframes heroStageReveal {
-  0% {
-    opacity: 0.4;
-    transform: translate3d(0, 20px, 0) scale(0.985);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-.hero-stage-reveal {
-  animation: heroStageReveal 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
