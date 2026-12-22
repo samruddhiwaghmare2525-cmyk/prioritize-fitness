@@ -212,6 +212,11 @@ export function applyRouteSeo(
     : PAGE_META[route];
 
   const canonicalUrl = `${origin}${meta.path === '/' ? '/' : meta.path}`;
+  const ogImageUrl = `${origin}/og-cover.jpg`;
+  const logoImageUrl = `${origin}/assets/aistudio/WhatsApp_Image_2026-12-22_at_7.42.05_AM_11629a9b.jpeg`;
+  const ogImageAlt = article
+    ? article.coverAlt
+    : 'Prioritize Apparel ESTD 2026 official logo mark';
 
   document.title = meta.title;
   upsertMeta('meta[name="description"]', { name: 'description' }, meta.description);
@@ -227,6 +232,32 @@ export function applyRouteSeo(
     meta.ogType || 'website'
   );
   upsertMeta('meta[property="og:url"]', { property: 'og:url' }, canonicalUrl);
+  upsertMeta('meta[property="og:image"]', { property: 'og:image' }, ogImageUrl);
+  upsertMeta(
+    'meta[property="og:image:secure_url"]',
+    { property: 'og:image:secure_url' },
+    ogImageUrl
+  );
+  upsertMeta(
+    'meta[property="og:image:type"]',
+    { property: 'og:image:type' },
+    'image/jpeg'
+  );
+  upsertMeta(
+    'meta[property="og:image:width"]',
+    { property: 'og:image:width' },
+    '1200'
+  );
+  upsertMeta(
+    'meta[property="og:image:height"]',
+    { property: 'og:image:height' },
+    '630'
+  );
+  upsertMeta(
+    'meta[property="og:image:alt"]',
+    { property: 'og:image:alt' },
+    ogImageAlt
+  );
   upsertMeta(
     'meta[name="twitter:title"]',
     { name: 'twitter:title' },
@@ -237,9 +268,15 @@ export function applyRouteSeo(
     { name: 'twitter:description' },
     meta.description
   );
+  upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image' }, ogImageUrl);
+  upsertMeta(
+    'meta[name="twitter:image:alt"]',
+    { name: 'twitter:image:alt' },
+    ogImageAlt
+  );
   upsertCanonical(canonicalUrl);
 
-  // Update dynamic Schema.org JSON-LD
+  // Update dynamic Schema.org JSON-LD (Google Rich Results compliant)
   let script = document.getElementById('dynamic-jsonld');
   if (!script) {
     script = document.createElement('script');
@@ -254,31 +291,71 @@ export function applyRouteSeo(
         '@type': 'Article',
         headline: article.title,
         description: article.seoDescription,
-        author: {
-          '@type': 'Person',
-          name: article.author,
-        },
+        image: [ogImageUrl],
+        author: [
+          {
+            '@type': 'Person',
+            name: article.author,
+            url: `${origin}/our-story`,
+          },
+        ],
         publisher: {
           '@type': 'Organization',
           name: 'Prioritize Apparel',
+          logo: {
+            '@type': 'ImageObject',
+            url: logoImageUrl,
+            width: 1600,
+            height: 1600,
+          },
         },
-        datePublished: '2026-12-21',
-        dateModified: '2026-12-21',
+        datePublished: '2026-12-21T00:00:00+00:00',
+        dateModified: '2026-12-21T00:00:00+00:00',
         keywords: article.targetKeywords.join(', '),
-        mainEntityOfPage: canonicalUrl,
-      }
-    : {
-        '@context': 'https://schema.org',
-        '@type': route === 'shop' ? 'CollectionPage' : 'WebPage',
-        name: meta.title,
-        description: meta.description,
-        url: canonicalUrl,
-        isPartOf: {
-          '@type': 'WebSite',
-          name: 'Prioritize Apparel',
-          url: `${origin}/`,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
         },
-      };
+      }
+    : route === 'home'
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Organization',
+              name: 'Prioritize Apparel',
+              url: `${origin}/`,
+              logo: {
+                '@type': 'ImageObject',
+                url: logoImageUrl,
+                width: 1600,
+                height: 1600,
+              },
+              image: ogImageUrl,
+              description: meta.description,
+              email: 'samruddhiwaghmare2525@gmail.com',
+              foundingDate: '2026',
+              sameAs: ['https://www.instagram.com/prioritize_fitness/'],
+            },
+            {
+              '@type': 'WebSite',
+              name: 'Prioritize Apparel',
+              url: `${origin}/`,
+            },
+          ],
+        }
+      : {
+          '@context': 'https://schema.org',
+          '@type': route === 'shop' ? 'CollectionPage' : 'WebPage',
+          name: meta.title,
+          description: meta.description,
+          url: canonicalUrl,
+          isPartOf: {
+            '@type': 'WebSite',
+            name: 'Prioritize Apparel',
+            url: `${origin}/`,
+          },
+        };
 
   script.textContent = JSON.stringify(jsonLd);
 }
